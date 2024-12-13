@@ -90,12 +90,13 @@ rbusHandle_t g_hRbus = NULL;
 pthread_t g_waitThread;
 int g_waitThreadStarted = 0;
 
-#define CR_DATA_ELEMENTS_COUNT 3
+#define CR_DATA_ELEMENTS_COUNT 4
 #define CR_DATA_ELEMENTS \
 rbusDataElement_t crDataElements[CR_DATA_ELEMENTS_COUNT] = { \
     {"Device.CR.RegisterComponent()", RBUS_ELEMENT_TYPE_METHOD, {NULL, NULL, NULL, NULL, NULL, methodHandler}}, \
     {"Device.CR.IsComponentRegistered()", RBUS_ELEMENT_TYPE_METHOD, {NULL, NULL, NULL, NULL, NULL, isRegisteredHandler}}, \
-    {"Device.CR.SystemReady", RBUS_ELEMENT_TYPE_PROPERTY, {getHandler, NULL, NULL, NULL, subHandler, NULL}} \
+    {"Device.CR.SystemReady", RBUS_ELEMENT_TYPE_PROPERTY, {getHandler, NULL, NULL, NULL, subHandler, NULL}}, \
+    {"eRT.com.cisco.spvtg.ccsp.CR.GetHealth()", RBUS_ELEMENT_TYPE_METHOD, {NULL, NULL, NULL, NULL, NULL, methodHandler}} \
 };
 
 static int compData_Create(ComponentDependency_t** comps)
@@ -671,6 +672,11 @@ static rbusError_t methodHandler(rbusHandle_t handle, char const* methodName, rb
             CRLOG_WARN("methodHandler %s missing name", methodName);
             return RBUS_ERROR_INVALID_INPUT;
         }
+    }
+    else if(strcmp(methodName, "eRT.com.cisco.spvtg.ccsp.CR.GetHealth()") == 0)
+    {
+        rbusObject_SetPropertyInt32(outParams, "status", 3);
+        return RBUS_ERROR_SUCCESS;
     }
     return RBUS_ERROR_ELEMENT_DOES_NOT_EXIST;
 }
