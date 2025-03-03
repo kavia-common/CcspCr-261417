@@ -151,20 +151,11 @@ static void drop_root()
 { 
   appcaps.caps = NULL;
   appcaps.user_name = NULL;
-  bool ret = false;
-  ret = isBlocklisted();
-  if(ret)
-  {
-    AnscTrace("NonRoot feature is disabled\n");
-  }
-  else
-  {
-    AnscTrace("NonRoot feature is enabled, dropping root privileges for CcspCr process\n");
-    init_capability();
-    drop_root_caps(&appcaps);
-    update_process_caps(&appcaps);
-    read_capability(&appcaps);
-  }
+  AnscTrace("NonRoot feature is enabled, dropping root privileges for CcspCr process\n");
+  init_capability();
+  drop_root_caps(&appcaps);
+  update_process_caps(&appcaps);
+  read_capability(&appcaps);
 }
 
 int main(int argc, char* argv[])
